@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#79509a">
+    <title>Meu Controle de Faturas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+    <h1>Meu Controle 💜</h1>
+    <p>Suas faturas sob controle.</p>
+</header>
+
+<main class="container">
+
+    <section class="boas-vindas">
+        <h2>Olá! Vamos organizar tudo?</h2>
+        <p>Controle compras, parcelas e pagamentos.</p>
+    </section>
+
+    <section class="resumo">
+        <article class="card destaque">
+            <span>Total das parcelas do mês</span>
+            <strong id="totalFatura">R$ 0,00</strong>
+        </article>
+        <article class="card">
+            <span>Já recebi</span>
+            <strong id="totalRecebido">R$ 0,00</strong>
+        </article>
+        <article class="card">
+            <span>Falta receber</span>
+            <strong id="totalPendente">R$ 0,00</strong>
+        </article>
+    </section>
+
+    <section class="secao">
+        <h2>👥 Participantes</h2>
+        <form id="formPessoa">
+            <label for="nomePessoa">Nome da pessoa</label>
+            <input id="nomePessoa" required placeholder="Digite o nome">
+            <button type="submit">Cadastrar pessoa</button>
+        </form>
+        <div id="listaPessoas" class="lista-vazia">
+            Nenhum participante cadastrado.
+        </div>
+    </section>
+
+    <section class="secao formulario-compras">
+        <h2>🛍️ Nova compra</h2>
+        <form id="formCompra">
+            <label for="pessoaCompra">Quem fez a compra?</label>
+            <select id="pessoaCompra" required>
+                <option value="">Selecione uma pessoa</option>
+            </select>
+
+            <label for="descricaoCompra">O que foi comprado?</label>
+            <input id="descricaoCompra" required placeholder="Ex.: Celular">
+
+            <label for="valorCompra">Valor total (R$)</label>
+            <input id="valorCompra" type="number" min="0.01" step="0.01" required placeholder="Ex.: 1200">
+
+            <label for="parcelasCompra">Quantidade de parcelas</label>
+            <select id="parcelasCompra" required>
+                <option value="1">À vista</option>
+                <option value="2">2 parcelas</option>
+                <option value="3">3 parcelas</option>
+                <option value="4">4 parcelas</option>
+                <option value="5">5 parcelas</option>
+                <option value="6">6 parcelas</option>
+                <option value="7">7 parcelas</option>
+                <option value="8">8 parcelas</option>
+                <option value="9">9 parcelas</option>
+                <option value="10">10 parcelas</option>
+                <option value="11">11 parcelas</option>
+                <option value="12">12 parcelas</option>
+            </select>
+
+            <label for="dataCompra">Data da compra</label>
+            <input id="dataCompra" type="date" required>
+
+            <button type="submit">Salvar compra</button>
+        </form>
+    </section>
+
+    <section class="secao">
+        <h2>📅 Próximas faturas</h2>
+        <div id="listaFaturas" class="lista-vazia"></div>
+    </section>
+
+    <section class="secao">
+        <h2>💰 Registrar pagamento</h2>
+        <form id="formPagamento">
+            <label for="pessoaPagamento">Quem pagou?</label>
+            <select id="pessoaPagamento" required>
+                <option value="">Selecione uma pessoa</option>
+            </select>
+
+            <label for="mesPagamento">Qual fatura?</label>
+            <input id="mesPagamento" type="month" required>
+
+            <label for="valorPagamento">Valor recebido (R$)</label>
+            <input id="valorPagamento" type="number" min="0.01" step="0.01" required placeholder="Ex.: 200">
+
+            <button type="submit">Registrar pagamento</button>
+        </form>
+    </section>
+
+    <section class="secao">
+        <h2>📋 Compras cadastradas</h2>
+        <div id="listaCompras" class="lista-vazia"></div>
+    </section>
+
+    <section class="secao">
+        <h2>👥 Resumo por participante</h2>
+        <div id="resumoParticipantes" class="lista-vazia"></div>
+    </section>
+
+    <section class="secao">
+        <h2>🔐 Segurança dos seus dados</h2>
+        <p>Salve uma cópia dos seus dados para transferir entre dispositivos.</p>
+
+        <button type="button" id="exportarBackup">
+            📥 Baixar meu backup
+        </button>
+
+        <button type="button" id="abrirImportacao">
+            📤 Restaurar meu backup
+        </button>
+
+        <input
+            type="file"
+            id="arquivoBackup"
+            accept=".json,application/json"
+            hidden
+        >
+
+        <p id="mensagemBackup" aria-live="polite"></p>
+    </section>
+
+</main>
+
+<footer>
+    Meu Controle de Faturas · Feito com 💜
+</footer>
+
+<script src="script.js"></script>
+<script src="backup.js"></script>
+
+</body>
+</html>

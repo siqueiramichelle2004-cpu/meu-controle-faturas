@@ -4,10 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#79509a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Meu Controle">
+
     <title>Meu Controle de Faturas</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json"> <link rel="apple-touch-icon" href="icon.png">
 </head>
+
 <body>
 
 <header class="topo">
@@ -27,10 +35,12 @@
             <span>Total das parcelas do mês</span>
             <strong id="totalFatura">R$ 0,00</strong>
         </article>
+
         <article class="card">
             <span>Já recebi</span>
             <strong id="totalRecebido">R$ 0,00</strong>
         </article>
+
         <article class="card">
             <span>Falta receber</span>
             <strong id="totalPendente">R$ 0,00</strong>
@@ -39,11 +49,13 @@
 
     <section class="secao">
         <h2>👥 Participantes</h2>
+
         <form id="formPessoa">
             <label for="nomePessoa">Nome da pessoa</label>
             <input id="nomePessoa" required placeholder="Digite o nome">
             <button type="submit">Cadastrar pessoa</button>
         </form>
+
         <div id="listaPessoas" class="lista-vazia">
             Nenhum participante cadastrado.
         </div>
@@ -51,6 +63,7 @@
 
     <section class="secao formulario-compras">
         <h2>🛍️ Nova compra</h2>
+
         <form id="formCompra">
             <label for="pessoaCompra">Quem fez a compra?</label>
             <select id="pessoaCompra" required>
@@ -93,6 +106,7 @@
 
     <section class="secao">
         <h2>💰 Registrar pagamento</h2>
+
         <form id="formPagamento">
             <label for="pessoaPagamento">Quem pagou?</label>
             <select id="pessoaPagamento" required>
@@ -121,6 +135,7 @@
 
     <section class="secao">
         <h2>🔐 Segurança dos seus dados</h2>
+
         <p>Salve uma cópia dos seus dados para transferir entre dispositivos.</p>
 
         <button type="button" id="exportarBackup">
